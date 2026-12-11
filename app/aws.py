@@ -1,17 +1,42 @@
 import json
+import os
+
 from functools import lru_cache
+import boto3
 from groq import Groq
 from sentence_transformers import SentenceTransformer
-
-
-
 from app.config import settings
 from app.observability import trace
 
+
+os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
+os.environ.setdefault("OMP_NUM_THREADS", "1")
+os.environ.setdefault("MKL_NUM_THREADS", "1")
+
+
+
 @lru_cache
 def client(service):
-    return Groq(api_key=settings().groq_api_key)
+    s = settings()
 
+    if bool(s.aws_access_key_id) != bool(s.aws_secret_access_key):
+        raise ValueError(
+            "Set both AWS credentials or neither."
+        )
+
+    options = {"region_name": s.aws_region}
+
+    if s.aws_access_key_id and s.aws_secret_access_key:
+        options.update(
+            aws_access_key_id=s.aws_access_key_id,
+            aws_secret_access_key=s.aws_secret_access_key
+        )
+
+    return boto3.client(service, **options)
+
+@lru_cache
+def groq_client():
+    return Groq(api_key=settings().groq_api_key)
 
 
 @lru_cache
@@ -56,7 +81,7 @@ def answer(question, evidence, history=None):
         f"USER QUESTION:\n{question}"
     )
 
-    resp = client().chat.completions.create(
+    resp = groq_client().chat.completions.create(
         model=settings().groq_chat_model,
         messages=[
             {"role": "system", "content": system},

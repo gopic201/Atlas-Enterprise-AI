@@ -6,13 +6,15 @@ ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
 class Settings(BaseSettings):
     model_config=SettingsConfigDict(env_file='.env',extra='ignore')
     aws_region:str='us-east-1' 
+    aws_access_key_id: str = ""
+    aws_secret_access_key: str = ""
     s3_bucket:str=''
     database_url:str=''  # Render PostgreSQL External Database URL
-    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
+    embed_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     embed_dim: int = 384
     # LLM
     groq_api_key: str = ""
-    chat_model: str = "openai/gpt-oss-120b"
+    groq_chat_model: str = "openai/gpt-oss-120b"
     max_upload_bytes: int = 10485760    
     pinecone_api_key:str=''
     pinecone_index_name:str='atlas'
