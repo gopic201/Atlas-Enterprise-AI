@@ -284,9 +284,7 @@ jobs:
             -e RIUS_API_KEY \
             -e RIUS_SERVICE_NAME \
             -e RIUS_DISABLED \
-            -e RIUS_CAPTURE_CONTENT \
-            -e HITL_ENABLED \
-            -e MEMORY_TURNS \
+            -e RIUS_CAPTURE_CONTENT \         
             -p 8000:8000 \
             "$IMAGE"
 
