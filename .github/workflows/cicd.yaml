@@ -275,12 +275,12 @@ jobs:
             -e PINECONE_API_KEY \
             -e PINECONE_INDEX_NAME \
             -e PINECONE_CLOUD \
-            -e PINECONE_REGION \          
+            -e PINECONE_REGION \
             -e DATABASE_URL \
             -e RIUS_API_KEY \
             -e RIUS_SERVICE_NAME \
             -e RIUS_DISABLED \
-            -e RIUS_CAPTURE_CONTENT \         
+            -e RIUS_CAPTURE_CONTENT \
             -p 8000:8000 \
             "$IMAGE"
 
