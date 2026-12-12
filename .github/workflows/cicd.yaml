@@ -303,11 +303,13 @@ jobs:
             exit 1
           fi
 
-          curl --fail --silent --show-error \
-            --retry 5 \
-            --retry-delay 3 \
-            http://127.0.0.1:8000/ \
-            > /dev/null
+            curl --fail --silent --show-error \
+              --retry 15 \
+              --retry-delay 4 \
+              --retry-all-errors \
+              http://127.0.0.1:8000/ \
+              > /dev/null
+
 
           echo "Atlas Enterprise AI deployed successfully"
 
